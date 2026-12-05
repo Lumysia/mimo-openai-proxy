@@ -53,6 +53,7 @@ def test_health() -> None:
 
 def test_models() -> None:
     with TestClient(app) as client:
+        client.app.state.mimo = FakeMimoClient()
         response = client.get("/v1/models")
 
     assert response.status_code == 200
@@ -73,6 +74,7 @@ def test_models_accepts_configured_api_key() -> None:
     protected_app = create_app(Settings(api_keys="secret-key"))
 
     with TestClient(protected_app) as client:
+        client.app.state.mimo = FakeMimoClient()
         response = client.get("/v1/models", headers={"Authorization": "Bearer secret-key"})
 
     assert response.status_code == 200
